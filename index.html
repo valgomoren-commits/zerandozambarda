@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZerandoNenox</title>
+    <title>Zerando</title>
     
     <style>
         /* --- ESTILOS GERAIS E LAYOUT --- */
@@ -155,7 +155,7 @@
             text-shadow: 0 0 3px black; 
         }
         
-        /* NOVO ESTILO: Personalização para o texto "Nenox" */
+        /* NOVO ESTILO: Personalização para o texto "Zamb" */
         #player-name-top {
             color: yellow; /* Cor Amarela */
             font-size: 0.7em; /* Letras Pequenas (mantido) */
@@ -426,7 +426,7 @@
         
         <div id="player">
             <span id="player-value">83</span>
-            <span id="player-name-top">Nenox</span> 
+            <span id="player-name-top">Zamb</span> 
         </div>
         
         <div id="paused-overlay">PAUSADO</div> 
@@ -496,10 +496,10 @@ let soundEffect2;
             { type: 'monster', sign: "🧛", points: 3, isFatal: false, isMonster: true }, 
             { type: 'monster', sign: "👽", points: 2, isFatal: false, isMonster: true }, 
             { type: 'monster', sign: "👻", points: 1, isFatal: false, isMonster: true },
-            // NOVO MONSTRO: SEREIA MALVADA (Kena) - Nível Mínimo 2
-            { type: 'monster', sign: "🧜‍♀️", name: "Kena", points: 3, fixedDamage: 3, isFatal: false, isMonster: true, minLevel: 2 },
-            // NOVO MONSTRO: POLVO (Rina) - Adicionado a partir do Nível 3, com Dano na Pontuação
-            { type: 'monster', sign: "🐙", name: "Rina", points: 4, scoreDamage: 4, isFatal: false, isMonster: true, minLevel: 3 } 
+            // NOVO MONSTRO: SEREIA MALVADA (Viaro) - Nível Mínimo 2
+            { type: 'monster', sign: "🧜‍♀️", name: "Viaro", points: 3, fixedDamage: 3, isFatal: false, isMonster: true, minLevel: 2 },
+            // NOVO MONSTRO: POLVO (Kiko) - Adicionado a partir do Nível 3, com Dano na Pontuação
+            { type: 'monster', sign: "🐙", name: "Kiko", points: 4, scoreDamage: 4, isFatal: false, isMonster: true, minLevel: 3 } 
         ];
         
         // --- FUNÇÕES DE GERENCIAMENTO DE ÁUDIO (CORREÇÃO DE AUTOPLAY) ---
@@ -646,7 +646,7 @@ playerStates[currentPlayerIndex - 1].nextMusic = playerStates[currentPlayerIndex
             playerScore = state.score;
             playerValue = state.value;
 
-            // playerNameTopElement.textContent = state.name; // COMENTADO: Mantém o texto "Nenox"
+            // playerNameTopElement.textContent = state.name; // COMENTADO: Mantém o texto "Zamb"
             // CORRIGIDO: Restaurando a atualização do nível
             // playerNameBottomElement.textContent = `NÍVEL: ${level}`; // REMOVIDO: Elemento de nível removido do HTML
             
@@ -1250,14 +1250,14 @@ const oldPlayerScore = playerScore;
             let monsterValue = 0;
 
             if (operatorData.isMonster) {
-                // MODIFICADO: Usa dano fixo se definido (Ex: Kena)
+                // MODIFICADO: Usa dano fixo se definido (Ex: Viaro)
                 if (operatorData.fixedDamage !== undefined) {
                     monsterValue = operatorData.fixedDamage;
                 } else {
                     monsterValue = generateMonsterValue();
                 }
                 objectDiv.dataset.monsterValue = monsterValue; 
-                // NOVO: Adiciona o dano na pontuação se definido (Ex: Rina)
+                // NOVO: Adiciona o dano na pontuação se definido (Ex: Kiko)
                 if (operatorData.scoreDamage !== undefined) {
                     objectDiv.dataset.scoreDamage = operatorData.scoreDamage;
                 }
@@ -1507,7 +1507,7 @@ const oldPlayerScore = playerScore;
                     let customMessage = null;
                     
                     if (scoreDamage > 0) {
-                        // Monstro que afeta a pontuação (Ex: Rina)
+                        // Monstro que afeta a pontuação (Ex: Kiko)
                         updateScore(-scoreDamage);
                         damageValue = 0; // Não afeta playerValue
                         
@@ -1842,7 +1842,7 @@ const oldPlayerScore = playerScore;
 
         // --- INICIALIZAÇÃO E CONTROLES DE INTERFACE (CORREÇÃO DE ÁUDIO INCLUÍDA) ---
         window.onload = () => {
-             initializeWavyTitle(gameTitleElement, "ZerandoNenox"); 
+             initializeWavyTitle(gameTitleElement, "Zerando"); 
 
              document.getElementById('pause-button').onclick = togglePause;
              document.getElementById('reset-button').onclick = fullGameReset; 
@@ -1850,7 +1850,7 @@ const oldPlayerScore = playerScore;
              document.getElementById('tutorial-button').onclick = () => {
                  playFx('som-clique-sair-jogo');
                  alert(
-"Dedico esse jogo para Expedito Alves, o Nenox, que ajuda a implementar melhorias com objetivo de aplicar hábitos saudáveis e divertidos no campo da educação. Abraço. vgm.\\n\\n" +
+
                      "OBJETIVO: Levar o Valor do Jogador (Player Value) para o mais próximo de ZERO (abaixo de 0.001) para subir de Nível.\n" +
                      "CONTROLES: Mova o mouse/dedo para movimentar o jogador. Clique/Toque na tela para atirar.\n" + // Linha atualizada
                      "COLETAR NÚMEROS/OPERADORES para tentar **ZERAR** o valor. " +
@@ -1858,7 +1858,7 @@ const oldPlayerScore = playerScore;
                      "**ATENÇÃO:** A Divisão (/) é BLOQUEADA se o valor do jogador estiver entre -0.25 e 0.25.\n" +
                      "**MONSTROS** subtraem um valor aleatório de -6 a 6 do seu valor e subtraem pontos ao colidir. " +
                      "A Sereia Malvada (🧜‍♀️) aparece a partir do Nível 2 e subtrai um valor fixo de 3. " +
-                     "**O POLVO Rina (🐙) aparece a partir do Nível 3 e desconta 4 pontos da sua pontuação ao colidir.**\n" +
+                     "**O POLVO Kiko (🐙) aparece a partir do Nível 3 e desconta 4 pontos da sua pontuação ao colidir.**\n" +
                      "Atirar em MONSTROS *não-fatais* com valor decimal e mais de 50 pontos **compra correção decimal por 50pts** (Conserta o Decimal para o inteiro mais próximo). " +
                      "Caso contrário, você **GANHA** os pontos do monstro (todos dão pontos). " +
                      "Alguns monstros não-fatais podem vir das laterais com movimento curvo. " +
